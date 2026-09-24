@@ -422,6 +422,16 @@ qint64 QHttpNetworkReplyPrivate::readStatus(QIODevice *socket)
             fragment.clear();
             return -1;
         }
+
+        // Don't let a peer that never terminates the status line make us
+        // grow 'fragment' without bound. Newer Qt versions limit the reason
+        // phrase to 1024 bytes so use the same bound here, plus a generous
+        // allowance for the rest of the line.
+        constexpr qsizetype MaxStatusLineSize = 1024 + 64;
+        if (fragment.size() > MaxStatusLineSize) {
+            fragment.clear();
+            return -1;
+        }
     } while (haveRead == 1);
 
     return bytes;

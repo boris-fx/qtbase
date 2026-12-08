@@ -6,6 +6,9 @@ qt_internal_add_module(ExampleIconsPrivate
     STATIC
     INTERNAL_MODULE
     NO_GENERATE_CPP_EXPORTS
+    LIBRARIES
+        Qt::Core  # Brings in QT_NAMESPACE.
+                  # Needed for qInitResources_example_icons_<namespace>() function
 )
 
 set(icons_resource_files
